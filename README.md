@@ -163,6 +163,12 @@ npm run cli -- compliance-check --organization <ORG_ID>
 npm run cli -- erasure --batch-file subjects.csv --dry-run
 ```
 
+## Application links
+
+Both `/apps/privacy` and `/apps/gdpr` open the existing project overview at `/web`. Projects and deadlines remain in one application. These bookmarks do not import records or create a new project.
+
+The backend accepts GET with or without a trailing slash and discards incoming query parameters. The AppRouter requires the XSUAA Viewer scope. Backend access follows the existing authentication configuration. To check the links, run `dub build` and `python3 tests/entry_links.py` from `backend/`. The test uses an in-memory server bound to loopback with token authentication enabled.
+
 ## 📚 Documentation
 
 - [UML Architecture & Diagrams](./docs/uml.md) - System design and entity relationships

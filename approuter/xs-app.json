@@ -7,6 +7,19 @@
   },
   "routes": [
     {
+      "source": "^/apps/(privacy|gdpr)/?$",
+      "target": "/apps/$1",
+      "destination": "gdpr-backend",
+      "httpMethods": [
+        "GET"
+      ],
+      "authenticationType": "xsuaa",
+      "csrfProtection": true,
+      "scope": [
+        "$XSAPPNAME.Viewer"
+      ]
+    },
+    {
       "source": "^/odata/(.*)$",
       "target": "/odata/$1",
       "destination": "gdpr-backend",

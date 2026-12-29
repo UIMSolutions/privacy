@@ -48,6 +48,11 @@ class DWebController {
 
   void register(URLRouter r) {
     r.get("/", (HTTPServerRequest req, HTTPServerResponse res) @safe { res.redirect("/web"); });
+    // Fixed bookmarks only. Authentication and authorization remain on the canonical pages.
+    foreach (path; ["/apps/privacy", "/apps/privacy/"])
+      r.get(path, (HTTPServerRequest req, HTTPServerResponse res) @safe { res.redirect("/web"); });
+    foreach (path; ["/apps/gdpr", "/apps/gdpr/"])
+      r.get(path, (HTTPServerRequest req, HTTPServerResponse res) @safe { res.redirect("/web"); });
     r.get("/web", &guarded!index);
     r.get("/web/deadlines", &guarded!deadlines);
     r.post("/web/projects", &guarded!createProject);
